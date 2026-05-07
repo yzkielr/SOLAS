@@ -1,0 +1,537 @@
+{
+  "address": "7zPtu8PMMhdy9rtebATfpdGMbguMW9YCcU3FsRsNawUD",
+  "metadata": {
+    "name": "solas",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Solas — Koperasi On-Chain"
+  },
+  "instructions": [
+    {
+      "name": "daftar_anggota",
+      "discriminator": [
+        20,
+        18,
+        29,
+        153,
+        195,
+        170,
+        241,
+        200
+      ],
+      "accounts": [
+        {
+          "name": "koperasi",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  112,
+                  101,
+                  114,
+                  97,
+                  115,
+                  105
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi.pengurus",
+                "account": "KoperasiAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "anggota_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  110,
+                  103,
+                  103,
+                  111,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi"
+              },
+              {
+                "kind": "account",
+                "path": "anggota"
+              }
+            ]
+          }
+        },
+        {
+          "name": "anggota",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "deposit",
+      "discriminator": [
+        242,
+        35,
+        198,
+        137,
+        82,
+        225,
+        242,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "koperasi",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  112,
+                  101,
+                  114,
+                  97,
+                  115,
+                  105
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi.pengurus",
+                "account": "KoperasiAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "anggota_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  110,
+                  103,
+                  103,
+                  111,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi"
+              },
+              {
+                "kind": "account",
+                "path": "anggota"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi.pengurus",
+                "account": "KoperasiAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ata_anggota",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "anggota",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "jumlah",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "distribute_yield",
+      "discriminator": [
+        233,
+        92,
+        186,
+        157,
+        235,
+        238,
+        212,
+        114
+      ],
+      "accounts": [
+        {
+          "name": "koperasi",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  112,
+                  101,
+                  114,
+                  97,
+                  115,
+                  105
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi.pengurus",
+                "account": "KoperasiAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "anggota_account",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  110,
+                  103,
+                  103,
+                  111,
+                  116,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi"
+              },
+              {
+                "kind": "account",
+                "path": "anggota_account.wallet",
+                "account": "AnggotaAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "koperasi.pengurus",
+                "account": "KoperasiAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ata_anggota",
+          "writable": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "pengurus",
+          "signer": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "total_yield",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "initialize_koperasi",
+      "discriminator": [
+        222,
+        61,
+        22,
+        44,
+        82,
+        246,
+        55,
+        142
+      ],
+      "accounts": [
+        {
+          "name": "koperasi",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  107,
+                  111,
+                  112,
+                  101,
+                  114,
+                  97,
+                  115,
+                  105
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pengurus"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pengurus"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "pengurus",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nama",
+          "type": "string"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "AnggotaAccount",
+      "discriminator": [
+        180,
+        9,
+        192,
+        177,
+        74,
+        239,
+        252,
+        3
+      ]
+    },
+    {
+      "name": "KoperasiAccount",
+      "discriminator": [
+        36,
+        240,
+        170,
+        199,
+        135,
+        62,
+        37,
+        125
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NamaTerlaluPanjang",
+      "msg": "Nama koperasi maksimal 50 karakter"
+    },
+    {
+      "code": 6001,
+      "name": "JumlahHarusPositif",
+      "msg": "Jumlah harus lebih dari nol"
+    },
+    {
+      "code": 6002,
+      "name": "YieldHarusPositif",
+      "msg": "Yield harus lebih dari nol"
+    },
+    {
+      "code": 6003,
+      "name": "BukanPengurus",
+      "msg": "Hanya pengurus yang bisa distribute yield"
+    },
+    {
+      "code": 6004,
+      "name": "BelumAdaSimpanan",
+      "msg": "Belum ada simpanan di koperasi"
+    },
+    {
+      "code": 6005,
+      "name": "PorsiNol",
+      "msg": "Porsi SHU terlalu kecil"
+    }
+  ],
+  "types": [
+    {
+      "name": "AnggotaAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "koperasi",
+            "type": "pubkey"
+          },
+          {
+            "name": "jumlah_simpanan",
+            "type": "u64"
+          },
+          {
+            "name": "total_shu",
+            "type": "u64"
+          },
+          {
+            "name": "bergabung_sejak",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KoperasiAccount",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pengurus",
+            "type": "pubkey"
+          },
+          {
+            "name": "nama",
+            "type": "string"
+          },
+          {
+            "name": "total_simpanan",
+            "type": "u64"
+          },
+          {
+            "name": "jumlah_anggota",
+            "type": "u32"
+          },
+          {
+            "name": "dana_cadangan",
+            "type": "u64"
+          },
+          {
+            "name": "total_yield",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
