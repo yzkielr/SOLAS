@@ -236,7 +236,7 @@ export default function AjukanPinjamanPage() {
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {[
                     { label: "Penghasilan bulanan", nilai: Math.min(Math.round((penghasilan / 10_000_000) * 40), 40), maks: 40, icon: "💰" },
-                    { label: "Riwayat pembayaran",  nilai: SIS_PINJAMAN_AKTIF === 0 ? 35 : 20, maks: 35, icon: "📋" },
+                    { label: "Riwayat pembayaran", nilai: (SIS_PINJAMAN_AKTIF as unknown as number) === 0 ? 35 : 20, maks: .3 },
                     { label: "Lama keanggotaan",    nilai: 25, maks: 25, icon: "🕐" },
                   ].map(f => (
                     <div key={f.label} style={{ display: "flex", alignItems: "center", gap: 10 }}>
