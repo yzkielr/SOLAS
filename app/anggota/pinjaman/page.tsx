@@ -235,8 +235,9 @@ export default function AjukanPinjamanPage() {
                 {/* Faktor penilaian */}
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {[
-                    { label: "Penghasilan bulanan", nilai: Math.min(Math.round((penghasilan / 10_000_000) * 40), 40), maks: 40, icon: "💰" },
-                    { label: "Riwayat pembayaran", nilai: (SIS_PINJAMAN_AKTIF as unknown as number) === 0 ? 35 : 20, maks: .3 },
+                    { label: "Penghasilan bulanan", nilai: Math.min(Math.round((penghasilan / 10_000_000) * 100), 100) },
+                    // @ts-ignore
+                    { label: "Riwayat pembayaran",  nilai: SIS_PINJAMAN_AKTIF === 0 ? 35 : 20, maks: .3 },
                     { label: "Lama keanggotaan",    nilai: 25, maks: 25, icon: "🕐" },
                   ].map(f => (
                     <div key={f.label} style={{ display: "flex", alignItems: "center", gap: 10 }}>
